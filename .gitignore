@@ -1,5 +1,5 @@
 octave-workspace
 log_reg/
-datasource/collected/*
+data/collected/*
 .idea/
-datasource/live/*
+data/live/*

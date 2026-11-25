@@ -4,7 +4,7 @@ clear ; close all;
 more off
 pkg load image;
 
-source('conf/settings.m');
+source('config/settings.m');
 source('lib/features.m');
 source('lib/nn.m');
 
@@ -15,8 +15,8 @@ car_counter = 0;
 not_car_counter = 0;
 
 %% ----------- load learned patameters
-load 'Theta1.mat'; 
-load 'Theta2.mat'; 
+load '../data/processed/Theta1.mat'; 
+load '../data/processed/Theta2.mat'; 
 
 %% ----------- settings
 live_image_path = strcat(datasource_path_prefix,strcat('live/scene.','jpg'));

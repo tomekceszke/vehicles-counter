@@ -4,7 +4,7 @@ clear ; close all;
 more off
 pkg load image;
 
-source('conf/settings.m');
+source('config/settings.m');
 source('lib/features.m');
 source('lib/class.m');
 source('lib/nn.m');
@@ -53,8 +53,8 @@ Theta1 = reshape(nn_params(1:hidden_layer_size * (input_layer_size + 1)), ...
                  hidden_layer_size, (input_layer_size + 1));
 Theta2 = reshape(nn_params((1 + (hidden_layer_size * (input_layer_size + 1))):end), ...
                  num_labels, (hidden_layer_size + 1));
-save Theta1.mat Theta1;
-save Theta2.mat Theta2;
+save ../data/processed/Theta1.mat Theta1;
+save ../data/processed/Theta2.mat Theta2;
                  
 accuracy = recognize(Theta1, Theta2, X);
 fprintf('\nDone.\n Final cost: %.3f \t Accuracy: %d%%\n\n', cost(end),round(mean(double(accuracy == y)) * 100));

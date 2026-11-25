@@ -5,13 +5,13 @@ clear ; close all;
 more off
 %pkg load image;
 
-source('conf/settings.m');
+source('config/settings.m');
 source('lib/features.m');
 source('lib/nn.m');
 
 %% ----------- load learned factors
-load 'Theta1.mat'; 
-load 'Theta2.mat'; 
+load '../data/processed/Theta1.mat'; 
+load '../data/processed/Theta2.mat'; 
 
 %% ----------- test data
 notcars_test_images = getImages(strcat(datasource_path_prefix,'test/notcars/'), extension,resize_scale);

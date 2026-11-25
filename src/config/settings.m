@@ -5,6 +5,6 @@ lambda = 0.01;
 hidden_layer_size = 25;
 samples_to_show = 5;
 resize_scale = 0.5;
-datasource_path_prefix = 'datasource/';
+datasource_path_prefix = '../data/';
 extension = 'jpg';
 %normalization = 0;

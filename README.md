@@ -21,21 +21,21 @@ This Octave/Matlab script first learns how to recognize cars using neural networ
 
 ## Run
 ### Learn (optional)
-* collect some training samples using [bin/collectSamples.bat](bin/collectSamples.bat)
-* then put them to the respective directories under datasource/train/
-* run [learn.m](learn.m) script in Matlab/Octave
+* collect some training samples using [bin/collectSamples.bat](tools/legacy/collectSamples.bat)
+* then put them to the respective directories under data/train/
+* run [learn.m](src/learn.m) script in Matlab/Octave
 
 #### Training efficiency
 ![red_sample](doc/img/cost.jpg)
 
 ### Test (optional)
-* collect some test samples using [bin/collectSamples.bat](bin/collectSamples.bat)
-* then put them to the respective directories under datasource/test/
-* run [check.m](check.m) script
+* collect some test samples using [bin/collectSamples.bat](tools/legacy/collectSamples.bat)
+* then put them to the respective directories under data/test/
+* run [check.m](src/check.m) script
 
 ### Detect
-* open live stream using [bin/startStream.bat](bin/startStream.bat) 
-* run [detect.m](detect.m) script
+* open live stream using [bin/startStream.bat](tools/legacy/startStream.bat) 
+* run [detect.m](src/detect.m) script
 
 
 ## Requirements
