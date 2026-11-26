@@ -21,3 +21,15 @@ Output 1 means *not car* (labels in `learn.m`: notcars = 1, cars = 0).
   No file appears in both splits.
 - Errors on test are mostly false positives (13 FP vs 2 FN).
 - `fmincg.m` (Rasmussen) does the optimisation; it is not part of the hand-written code.
+
+### Conclusions (2026-11-26)
+- The number to report is the **test** one (92% / car F1 0.876): the 96% from `learn.m` is
+  measured on the training frames.
+- Frames of one pass are near duplicates (`scene4201953…57` = one truck), so the 117 car frames
+  are ~20 independent examples, and the 117 empty-road frames only 4.
+- Building a good corpus was never the goal: this was the first neural network, written right
+  after Andrew Ng's course. The data stays as it is; its thinness is documented as a limitation.
+
+### Decision
+Publish Stage 0 (the 2017 weights, unchanged) on Hugging Face now; a retrained Stage 1 comes later
+as a new row in the progress log, written by the owner.

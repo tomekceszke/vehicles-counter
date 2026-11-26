@@ -1,0 +1,67 @@
+# Single source of truth for metadata shared by GitHub and Hugging Face.
+# tools/build_hf.py renders the HF cards from it; tools/sync.sh pushes it to GitHub;
+# tools/check_sync.py verifies that GitHub, HF and this file agree.
+
+github:
+  repo: tomekceszke/vehicles-counter
+  branch: master
+
+description: >-
+  Real-time vehicle counter for a fixed street camera: a one-hidden-layer neural network
+  written from scratch in Octave/MATLAB, backpropagation by hand, no ML framework.
+
+license: mit
+
+# Used as GitHub topics and as Hugging Face tags (lowercase, hyphenated, max 20).
+tags:
+  - vehicle-counter
+  - vehicle-detection
+  - computer-vision
+  - image-classification
+  - neural-network
+  - from-scratch
+  - no-framework
+  - octave
+  - matlab
+  - educational
+  - machine-learning
+
+model:
+  repo: tomekceszke/vehicles-counter
+  pipeline_tag: image-classification
+  readme: README.md
+  # Copied byte for byte from this repo into the HF model repo, same paths.
+  files:
+    - LICENSE
+    - NOTICE.md
+    - data/processed/Theta1.mat
+    - data/processed/Theta2.mat
+    - data/processed/model_v7.mat
+    - src/check.m
+    - src/detect.m
+    - src/config/settings.m
+    - src/lib/nn.m
+    - src/lib/class.m
+    - src/lib/features.m
+    - doc/poc.gif
+    - doc/img/street.jpg
+    - doc/img/cars_samples.jpg
+    - doc/img/not_cars_samples.jpg
+    - doc/img/cost.jpg
+  results:            # rendered into model-index; must match the Results table in README.md
+    split: test
+    accuracy: 0.9176
+    f1: 0.8760
+
+dataset:
+  repo: tomekceszke/vehicles-counter-frames
+  readme: data/README.md
+  pretty_name: Vehicles Counter Frames
+  license: other
+  license_name: third-party-camera-frames
+  task_categories: [image-classification]
+  size_categories: [n<1K]
+  extra_tags: [traffic, street-camera]
+  # Copied byte for byte (repo path -> HF path).
+  files:
+    data/splits.csv: splits.csv
